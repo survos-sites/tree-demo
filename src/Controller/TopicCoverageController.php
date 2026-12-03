@@ -49,6 +49,7 @@ final class TopicCoverageController extends AbstractController
         return $this->render('topic/_coverage.html.twig', [
             'topic' => $topic,
             'stories' => $stories,
+            'total' => $data['total'] ?? null,
             'available' => $available,
             'archiveUrl' => $this->archiveUrl,
         ])->setPublic()->setMaxAge($available ? 300 : 10);

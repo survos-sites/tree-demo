@@ -2,21 +2,29 @@ import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
     static targets = ['title', 'summary', 'coverage'];
-    static values = { url: String };
+    static values = { url: String, initialCode: String, initialName: String };
+
+    connect() {
+        if (this.initialCodeValue) this.load(this.initialCodeValue, this.initialNameValue);
+    }
 
     disconnect() {
         this.request?.abort();
         this.code = null;
     }
 
-    async select(event) {
+    select(event) {
         const node = event.detail?.node;
         const code = node?.data?.code ?? node?.li_attr?.['data-topic-code'];
+        this.load(code, node?.data?.name || node?.text);
+    }
+
+    async load(code, name) {
         if (!code || code === this.code) return;
         this.code = code;
         this.request?.abort();
         const request = this.request = new AbortController();
-        this.titleTarget.textContent = node.data?.name || node.text;
+        this.titleTarget.textContent = name.trim();
         this.summaryTarget.textContent = `IPTC Media Topic · ${code}`;
         this.coverageTarget.textContent = 'Searching the Pressia tobacco archive…';
         const url = new URL(this.urlValue, window.location.origin);

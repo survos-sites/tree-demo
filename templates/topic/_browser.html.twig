@@ -1,0 +1,29 @@
+<div class="row g-3">
+    <div class="col-lg-5">
+        {% set _sc = '@survos/tree-bundle/tree' %}
+        <div class="card p-3" {{ stimulus_controller(_sc, { plugins: ['search', 'sort'] }) }}>
+            <label for="topic-search" class="form-label">Find a topic</label>
+            <input id="topic-search"
+                    {{ stimulus_action(_sc, 'search', 'input') }}
+                    type="search"
+                    class="form-control form-control-sm mb-2"
+                    placeholder="Search topics"
+            />
+
+            <div class="topic-branches" {{ stimulus_target(_sc, 'html') }}>
+                {% for item in entities %}
+                    {% if loop.first %}<ul>{% endif %}
+                    <li data-topic-code="{{ item.code }}" data-jstree='{{ {type: 'default', selected: item.code == '07000000'}|json_encode }}'>
+                        {{ item.name }}
+                        {{ loop(item.__children ?? item.children ?? []) }}
+                    </li>
+                    {% if loop.last %}</ul>{% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        {{ include('topic/_selection.html.twig', {initialTopic: entities|filter(item => item.code == '07000000')|first|default(null)}) }}
+    </div>
+</div>

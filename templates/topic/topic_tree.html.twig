@@ -3,34 +3,6 @@
 {% block title %}Topics (HTML Tree){% endblock %}
 
 {% block body %}
-    <h1>Topics (HTML Tree)</h1>
-
-    <div class="row g-3">
-        <div class="col-md-6">
-            {% set _sc = '@survos/tree-bundle/tree' %}
-            <div {{ stimulus_controller(_sc, { plugins: ['search', 'sort'] }) }}>
-                <input
-                        {{ stimulus_action(_sc, 'search') }}
-                        type="search"
-                        class="form-control form-control-sm mb-2"
-                        placeholder="Search topics"
-                />
-
-                <div {{ stimulus_target(_sc, 'html') }}>
-                    {% for item in entities %}
-                        {% if loop.first %}<ul>{% endif %}
-                        <li data-topic-code="{{ item.code }}" data-jstree='{"type":"default"}'>
-                            {{ item.name }}
-                            {{ loop(item.children|default([])) }}
-                        </li>
-                        {% if loop.last %}</ul>{% endif %}
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            {{ include('topic/_selection.html.twig') }}
-        </div>
-    </div>
+    <h1>Explore IPTC Media Topics</h1>
+    {{ include('topic/_browser.html.twig') }}
 {% endblock %}

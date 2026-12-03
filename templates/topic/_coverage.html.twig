@@ -1,8 +1,8 @@
 <p>{{ topic.description }}</p>
 <h3 class="h4">Pressia tobacco archive</h3>
 {% if stories %}
-    <p>Stories classified under “{{ topic.name }}” or a narrower IPTC topic</p>
-    <ul>
+    <p>{{ total|number_format }} {{ total == 1 ? 'story' : 'stories' }} filed under this topic or its branches</p>
+    <ul class="coverage-headlines list-unstyled">
         {% for story in stories %}
             <li><a href="{{ story.url }}">{{ story.headline }}</a></li>
         {% endfor %}
@@ -12,4 +12,4 @@
 {% else %}
     <p>Pressia search is temporarily unavailable.</p>
 {% endif %}
-<a href="{{ archiveUrl }}?topic={{ topic.code|url_encode }}">Search this topic on Pressia</a>
+<a href="{{ archiveUrl }}?topic={{ topic.code|url_encode }}">View this topic on Pressia →</a>

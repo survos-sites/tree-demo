@@ -29,7 +29,7 @@ class TopicCollectionController extends AbstractController
     public function topic_tree_html(Request $request, TopicRepository $repo)
     {
         return $this->render('topic/topic_tree.html.twig', [
-            'entities' => $repo->findBy(['level' => 0]),
+            'entities' => $repo->childrenHierarchy(),
             'html' => ''// $htmlTree
         ]);
     }

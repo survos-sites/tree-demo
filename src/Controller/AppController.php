@@ -86,7 +86,7 @@ class AppController extends AbstractController
         return $this->render('file/show.html.twig', [
             'entity' => $entity,
             'fileClass' => File::class,
-            'entities' => $repo->findBy(['level' => 0]),
+            'entities' => $repo->childrenHierarchy(),
             'html' => ''// $htmlTree
         ]);
     }
@@ -113,7 +113,10 @@ class AppController extends AbstractController
     #[Route(path: '/', name: 'app_homepage', options: ['expose' => true])]
     public function home()
     {
-        return $this->render('app/home.html.twig', ['topicCount' => $this->topicRepository->count([])]);
+        return $this->render('app/home.html.twig', [
+            'entities' => $this->topicRepository->childrenHierarchy(),
+            'topicCount' => $this->topicRepository->count([]),
+        ]);
     }
 
     private function getSampleJson() {

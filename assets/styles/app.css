@@ -7,3 +7,37 @@ pre {
     white-space: pre-wrap;
     word-break: break-word;
 }
+
+.topic-intro {
+    border-top: 3px solid var(--tblr-primary);
+    padding: 1.5rem 0 .75rem;
+}
+.topic-intro h1,
+.coverage-title {
+    font-family: Georgia, serif;
+    line-height: 1.15;
+}
+.topic-intro h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+.topic-intro p {
+    max-width: 68ch;
+    color: var(--tblr-secondary);
+    font-size: 1.05rem;
+}
+.topic-branches {
+    max-height: 64vh;
+    overflow: auto;
+}
+.coverage-title { font-size: 2rem; }
+.coverage-headlines li {
+    padding: .8rem 0;
+    border-top: 1px solid var(--tblr-border-color);
+}
+.coverage-headlines a {
+    font-size: 1.08rem;
+    font-weight: 600;
+}
+@media (max-width: 991px) {
+    .topic-branches { max-height: 35vh; }
+}
