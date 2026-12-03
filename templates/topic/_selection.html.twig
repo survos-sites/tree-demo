@@ -1,0 +1,9 @@
+<section class="card" aria-live="polite"
+         {{ stimulus_controller('topic-selection', {url: path('topic_pressia_results')}) }}
+         {{ stimulus_action('topic-selection', 'select', 'apitree_changed@window') }}>
+    <div class="card-body">
+        <h2 class="h3" data-topic-selection-target="title">Topic details</h2>
+        <p data-topic-selection-target="summary">Select a topic to see its IPTC code and related coverage from Pressia.</p>
+        <div data-topic-selection-target="coverage"></div>
+    </div>
+</section>

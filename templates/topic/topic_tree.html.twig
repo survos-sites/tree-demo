@@ -19,7 +19,7 @@
                 <div {{ stimulus_target(_sc, 'html') }}>
                     {% for item in entities %}
                         {% if loop.first %}<ul>{% endif %}
-                        <li data-jstree='{"type":"default"}'>
+                        <li data-topic-code="{{ item.code }}" data-jstree='{"type":"default"}'>
                             {{ item.name }}
                             {{ loop(item.children|default([])) }}
                         </li>
@@ -30,10 +30,7 @@
         </div>
 
         <div class="col-md-6">
-            <div {{ stimulus_controller('topic') }}>
-                <h3 {{ stimulus_target('topic', 'title') }}>Selection</h3>
-                <pre class="border rounded p-3 bg-white" {{ stimulus_target('topic', 'results') }}>Select a topic node.</pre>
-            </div>
+            {{ include('topic/_selection.html.twig') }}
         </div>
     </div>
 {% endblock %}

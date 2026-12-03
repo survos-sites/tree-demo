@@ -1,0 +1,15 @@
+<p>{{ topic.description }}</p>
+<h3 class="h4">Pressia tobacco archive</h3>
+{% if stories %}
+    <p>Keyword matches for “{{ topic.name }}”</p>
+    <ul>
+        {% for story in stories %}
+            <li><a href="{{ story.url }}">{{ story.headline }}</a></li>
+        {% endfor %}
+    </ul>
+{% elseif available %}
+    <p>No stories found for “{{ topic.name }}”.</p>
+{% else %}
+    <p>Pressia search is temporarily unavailable.</p>
+{% endif %}
+<a href="https://tobacco.pressia.org/?q={{ topic.name|url_encode }}">Search this topic on Pressia</a>
