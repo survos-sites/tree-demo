@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c30e0247e29be0ff4a30f71331ab88d0",
+    "content-hash": "8aed1d6d9f1842d6b93f7e669069e12a",
     "packages": [
         {
             "name": "api-platform/core",
@@ -4258,16 +4258,16 @@
         },
         {
             "name": "survos/tree-bundle",
-            "version": "dev-main",
+            "version": "2.47.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/tree-bundle.git",
-                "reference": "c12759c2ae1d7523e56f9bc7234e72b4d2bdad59"
+                "reference": "2ea7ecda0a8bf6b43f84c2e3b32804a0af168d04"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/tree-bundle/zipball/c12759c2ae1d7523e56f9bc7234e72b4d2bdad59",
-                "reference": "c12759c2ae1d7523e56f9bc7234e72b4d2bdad59",
+                "url": "https://api.github.com/repos/survos/tree-bundle/zipball/2ea7ecda0a8bf6b43f84c2e3b32804a0af168d04",
+                "reference": "2ea7ecda0a8bf6b43f84c2e3b32804a0af168d04",
                 "shasum": ""
             },
             "require": {
@@ -4285,7 +4285,6 @@
                 "symfony/stimulus-bundle": "^3",
                 "symfony/ux-router": "^3.6",
                 "symfony/ux-twig-component": "^3",
-                "tacman/twig-tree-tag": "^3.0.1",
                 "twig/twig": "^3.4|^4.0"
             },
             "conflict": {
@@ -4301,7 +4300,6 @@
                 "symfony/twig-bundle": "^8.1",
                 "symfony/var-dumper": "^8.1"
             },
-            "default-branch": true,
             "type": "symfony-bundle",
             "extra": {
                 "symfony": {
@@ -4333,7 +4331,7 @@
             ],
             "support": {
                 "issues": "https://github.com/survos/tree-bundle/issues",
-                "source": "https://github.com/survos/tree-bundle/tree/main"
+                "source": "https://github.com/survos/tree-bundle/tree/2.47.0"
             },
             "funding": [
                 {
@@ -4341,8 +4339,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-15T12:45:09+00:00",
-            "published-time": "2026-11-15T12:45:19+00:00"
+            "time": "2026-12-03T13:27:37+00:00",
+            "published-time": "2026-12-03T13:28:11+00:00"
         },
         {
             "name": "symfony/asset",
@@ -10756,60 +10754,6 @@
             "published-time": "2026-11-28T12:11:52+00:00"
         },
         {
-            "name": "tacman/twig-tree-tag",
-            "version": "3.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/tacman/twig-tree-tag.git",
-                "reference": "c3d3f6b290879d758adf6d95550951517633caf0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/tacman/twig-tree-tag/zipball/c3d3f6b290879d758adf6d95550951517633caf0",
-                "reference": "c3d3f6b290879d758adf6d95550951517633caf0",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.1",
-                "twig/twig": "^3|^4"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^1.11.7",
-                "rector/rector": "^1.2"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "JordanLev\\TwigTreeTag\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Alain Tiemblo",
-                    "email": "alain@fuz.org"
-                },
-                {
-                    "name": "Jordan Lev",
-                    "email": "github@jordanlev.com"
-                },
-                {
-                    "name": "Tac Tacelosky",
-                    "email": "tacman@gmail.com"
-                }
-            ],
-            "description": "A Twig extension for succinctly traversing nested lists (e.g. navigation menus), supporting Twig 3",
-            "homepage": "https://github.com/tacman/twig-tree-tag",
-            "support": {
-                "source": "https://github.com/tacman/twig-tree-tag/tree/3.2.0"
-            },
-            "time": "2026-02-22T16:08:03+00:00",
-            "published-time": "2026-02-22T16:08:58+00:00"
-        },
-        {
             "name": "tijsverkoyen/css-to-inline-styles",
             "version": "v2.4.0",
             "source": {
@@ -11359,20 +11303,20 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v4.0.0-beta1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "5e999b43113ac2a6941279e4f5db053b24e7814b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/5e999b43113ac2a6941279e4f5db053b24e7814b",
+                "reference": "5e999b43113ac2a6941279e4f5db053b24e7814b",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1.0",
+                "php": ">=8.2",
                 "symfony/deprecation-contracts": "^2.5|^3",
                 "symfony/polyfill-ctype": "^1.8",
                 "symfony/polyfill-mbstring": "^1.3"
@@ -11380,17 +11324,11 @@
             "require-dev": {
                 "php-cs-fixer/shim": "^3.0@stable",
                 "phpstan/phpstan": "^2.0@stable",
-                "psr/container": "^1.0|^2.0",
-                "symfony/phpunit-bridge": "^5.4.9|^6.4|^7.0"
+                "phpunit/phpunit": "^11.4@stable",
+                "psr/container": "^1.0|^2.0"
             },
             "type": "library",
             "autoload": {
-                "files": [
-                    "src/Resources/core.php",
-                    "src/Resources/debug.php",
-                    "src/Resources/escaper.php",
-                    "src/Resources/string_loader.php"
-                ],
                 "psr-4": {
                     "Twig\\": "src/"
                 }
@@ -11423,7 +11361,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v4.0.0-beta1"
             },
             "funding": [
                 {
@@ -11435,8 +11373,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00",
-            "published-time": "2026-11-24T12:48:53+00:00"
+            "time": "2026-11-24T12:53:20+00:00",
+            "published-time": "2026-11-24T12:53:31+00:00"
         },
         {
             "name": "webmozart/assert",
@@ -15675,7 +15613,7 @@
     "stability-flags": {
         "hgtan/symfony-pre-commit": 20,
         "roave/security-advisories": 20,
-        "survos/tree-bundle": 20
+        "twig/twig": 10
     },
     "prefer-stable": true,
     "prefer-lowest": false,

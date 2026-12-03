@@ -36,17 +36,17 @@
                 />
 
                 <div {{ stimulus_target(_sc, 'html') }}>
-                    {% tree e in entities %}
-                        {% if treeloop.first %}<ul>{% endif %}
+                    {% for e in entities %}
+                        {% if loop.first %}<ul>{% endif %}
                         <li
                                 data-path="{{ e.path ?? e.code }}"
                                 data-type="{{ (e.isDir ?? false) ? 'dir' : 'file' }}"
                                 data-jstree='{"path": "{{ e.path ?? e.code }}", "type":"{{ (e.isDir ?? false) ? 'dir' : (e.extension ?? 'file') }}"}'>
                             {{ e.name }}
-                            {% subtree e.children %}
+                            {{ loop(e.children|default([])) }}
                         </li>
-                        {% if treeloop.last %}</ul>{% endif %}
-                    {% endtree %}
+                        {% if loop.last %}</ul>{% endif %}
+                    {% endfor %}
                 </div>
             </div>
         </div>

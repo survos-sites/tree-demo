@@ -16,15 +16,10 @@ export default class extends Controller {
 
     onTreeChanged(event) {
         const payload = event.detail || {};
-        const nodeData = payload.data || payload.hydra || payload.node?.data || null;
+        const node = payload.node;
+        const nodeData = payload.hydra ?? node?.data ?? { id: node?.id, text: node?.text };
 
-        if (!nodeData) {
-            this.titleTarget.textContent = 'Node selected';
-            this.resultsTarget.textContent = JSON.stringify(payload, null, 2);
-            return;
-        }
-
-        this.titleTarget.textContent = nodeData.name || nodeData.title || nodeData.path || 'Node selected';
+        this.titleTarget.textContent = nodeData.name || nodeData.title || nodeData.path || node?.text || 'Node selected';
         this.resultsTarget.textContent = JSON.stringify(nodeData, null, 2);
     }
 }

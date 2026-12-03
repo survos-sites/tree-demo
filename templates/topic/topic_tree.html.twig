@@ -17,14 +17,14 @@
                 />
 
                 <div {{ stimulus_target(_sc, 'html') }}>
-                    {% tree item in entities %}
-                        {% if treeloop.first %}<ul>{% endif %}
+                    {% for item in entities %}
+                        {% if loop.first %}<ul>{% endif %}
                         <li data-jstree='{"type":"default"}'>
                             {{ item.name }}
-                            {% subtree item.children|default([]) %}
+                            {{ loop(item.children|default([])) }}
                         </li>
-                        {% if treeloop.last %}</ul>{% endif %}
-                    {% endtree %}
+                        {% if loop.last %}</ul>{% endif %}
+                    {% endfor %}
                 </div>
             </div>
         </div>
